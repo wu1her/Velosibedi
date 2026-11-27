@@ -1,0 +1,28 @@
+﻿<Window x:Class="Velosibedi.Windows.Auth"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Velosibedi.Windows"
+        mc:Ignorable="d"
+        
+        Title="Авторизация" Style="{StaticResource Windows}">
+    <DockPanel>
+        <StackPanel Orientation="Horizontal" Height="75" DockPanel.Dock="Top">
+            <Viewbox>
+                <Image Source="/Resources/icon.jpg" Stretch="Uniform"/>
+            </Viewbox>
+            <TextBlock>Авторизация</TextBlock>
+        </StackPanel>
+
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="400">
+            <TextBlock>Логин</TextBlock>
+            <TextBox x:Name="LoginBox"></TextBox>
+            <TextBlock>Пароль</TextBlock>
+            <TextBox x:Name="ParolBox"></TextBox>
+
+            <Button x:Name="AuthButton" Click="AuthButton_Click">Войти</Button>
+            <Button x:Name="GhostButton" Click="GhostButton_Click">Войти как гость</Button>
+        </StackPanel>
+    </DockPanel>
+</Window>

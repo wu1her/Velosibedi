@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="Velosibedi.Windows.TovarCard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Velosibedi.Windows"
+        mc:Ignorable="d"
+        Height="300" Width="750">
+    <DockPanel>
+        <Border>
+            <Viewbox MaxHeight="200" MaxWidth="200">
+                <Image Source="/Resources/picture.png" Stretch="Uniform" x:Name="PhotoBox"/>
+            </Viewbox>
+        </Border>
+        <Border>
+            <StackPanel Orientation="Vertical" Width="380">
+                <TextBlock x:Name="ImaBox"/>
+                <TextBlock x:Name="OpisanieBox"/>
+                <TextBlock x:Name="ProizvoditelBox"/>
+                <TextBlock x:Name="PostavshikBox"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="CenaBox"/>
+                    <TextBlock x:Name="ItogCenaBox"/>
+                </StackPanel>
+                <TextBlock x:Name="EdinicaBox"/>
+                <TextBlock x:Name="KolichestvoBox"/>
+            </StackPanel>
+        </Border>
+        <Border>
+            <TextBlock x:Name="SkidkaBox" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+        </Border>
+    </DockPanel>
+</UserControl>

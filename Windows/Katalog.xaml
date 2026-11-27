@@ -1,0 +1,25 @@
+﻿<Window x:Class="Velosibedi.Windows.Katalog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Velosibedi.Windows"
+        mc:Ignorable="d"
+        Title="Katalog" Style="{StaticResource Windows}">
+    
+    <DockPanel>
+        <DockPanel Height="75" DockPanel.Dock="Top">
+            <Viewbox>
+                <Image Source="/Resources/icon.jpg" Stretch="Uniform"/>
+            </Viewbox>
+            <TextBlock>Авторизация</TextBlock>
+            <Button x:Name="ExitButton" Click="ExitButton_Click">Выйти</Button>
+            <TextBlock x:Name="ImaUserBox" DockPanel.Dock="Right" HorizontalAlignment="Right"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Visible">
+            <StackPanel x:Name="Cards">
+
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

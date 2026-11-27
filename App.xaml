@@ -1,0 +1,46 @@
+﻿<Application x:Class="Velosibedi.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Velosibedi"
+             StartupUri="Windows/Auth.xaml">
+    <Application.Resources>
+        <SolidColorBrush Color="#FFFFFF" x:Key="Osnova"/>
+        <SolidColorBrush Color="#6A5ACD" x:Key="Dop"/>
+        <SolidColorBrush Color="#4B0082" x:Key="Akcent"/>
+        <SolidColorBrush Color="#483D8B" x:Key="Skidka"/>
+
+        <Style TargetType="Window" x:Key="Windows">
+            <Setter Property="Height" Value="800"/>
+            <Setter Property="MaxHeight" Value="830"/>
+            <Setter Property="MinHeight" Value="770"/>
+
+            <Setter Property="Width" Value="800"/>
+            <Setter Property="MaxWidth" Value="830"/>
+            <Setter Property="MinWidth" Value="770"/>
+
+            <Setter Property="Background" Value="{StaticResource Osnova}"/>
+            <Setter Property="FontFamily" Value="Arial"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Icon" Value="/Resources/icon.png"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Background" Value="{StaticResource Dop}"/>
+        </Style>
+        <Style TargetType="Border">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+        </Style>
+        
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        
+    </Application.Resources>
+</Application>
