@@ -1,0 +1,47 @@
+﻿<Window x:Class="Velosibedi.Windows.TovarRedactor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Velosibedi.Windows"
+        mc:Ignorable="d"
+        Title="Добавление товара" Style="{StaticResource Windows}">
+    <DockPanel>
+        <StackPanel Orientation="Vertical">
+            <TextBlock>Имя</TextBlock>
+            <TextBox x:Name="ImaBox"/>
+            
+            <TextBlock>Описание</TextBlock>
+            <TextBox x:Name="OpisanieBox"/>
+            
+            <TextBlock>Категория</TextBlock>
+            <ComboBox x:Name="KategoriaBox"/>
+            
+            <TextBlock>Производитель</TextBlock>
+            <ComboBox x:Name="ProizvoditelBox"/>
+            
+            <TextBlock>Поставщик</TextBlock>
+            <ComboBox x:Name="PostavshikBox"/>
+            
+            <TextBlock>Цена</TextBlock>
+            <TextBox x:Name="CenaBox"/>
+
+            <TextBlock>Скидка</TextBlock>
+            <TextBox x:Name="SkidkaBox"/>
+
+            <TextBlock>Единица</TextBlock>
+            <TextBox x:Name="EdinicaBox"/>
+            
+            <TextBlock>Количество</TextBlock>
+            <TextBox x:Name="KolichestvoBox"/>
+
+            <Viewbox Height="200" Width="200">
+                <Image Source="/Resources/picture.png" Stretch="Uniform" x:Name="PhotoBox"/>
+            </Viewbox>
+
+            <Button Click="Photo_Click">Заменить фото</Button>
+            <Button>Сохранить</Button>
+        </StackPanel>
+        
+    </DockPanel>
+</Window>

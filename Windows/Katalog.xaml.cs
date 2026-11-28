@@ -4,30 +4,98 @@ using Velosibedi.Model;
 
 namespace Velosibedi.Windows
 {
-    /// <summary>
-    /// Логика взаимодействия для Katalog.xaml
-    /// </summary>
     public partial class Katalog : Window
     {
         private VelosipediEntities db = new VelosipediEntities();
+        bool pravoredactir;
         public Katalog(Polzovatel polzovatel)
         {
             InitializeComponent();
 
             if (polzovatel != null)
+            {
+                if (polzovatel.Role.Any(rol => rol.ID_Role == 1 || rol.ID_Role == 2))
+                {
+                    PoiskAndFiltr.Visibility = Visibility.Visible;
+                }
+                if (polzovatel.Role.Any(rol => rol.ID_Role == 1))
+                {
+                    pravoredactir = true;
+
+                }
+
                 ImaUserBox.Text = polzovatel.Ima;
+            }
             else
                 ImaUserBox.Text = "Гость";
 
-            var tovary = db.Tovar.ToList();
-            foreach (var tovar in tovary)
-                Cards.Children.Add(new TovarCard(tovar));
-        }
+            var proizvpditeli = db.Proizvoditel
+                .Select(proizvoditel => proizvoditel.Ima)
+                .ToList();
 
+            proizvpditeli.Insert(0, "Все производители");
+            FiltrProizvoditel.ItemsSource = proizvpditeli;
+            FiltrProizvoditel.SelectedIndex = 0;
+
+            Obnova();
+        }
+        private void Obnova()
+        {
+            var vsetovary = db.Tovar.ToList();
+            var tovary = vsetovary.AsEnumerable();
+
+            var poisk = PoiskBox.Text.Trim().ToLower();
+            var vybor = FiltrProizvoditel.SelectedItem.ToString();
+
+            tovary = tovary.Where(tovar => tovar.Ima.ToLower().Contains(poisk));
+
+            if (FiltrProizvoditel.SelectedIndex > 0)
+            {
+                tovary = tovary.Where(
+                    tovar => tovar.Proizvoditel.Any(Proizvoditel => Proizvoditel.Ima == vybor));
+            }
+            if (Sortirovka.SelectedIndex == 1)
+                tovary = tovary.OrderBy(tovar => tovar.Cena);
+            if (Sortirovka.SelectedIndex == 2)
+                tovary = tovary.OrderByDescending(tovar => tovar.Cena);
+            if (Sortirovka.SelectedIndex == 3)
+                tovary = tovary.OrderBy(tovar => tovar.Kolichestvo);
+            if (Sortirovka.SelectedIndex == 4)
+                tovary = tovary.OrderByDescending(tovar => tovar.Kolichestvo);
+            if (Sortirovka.SelectedIndex == 5)
+                tovary = tovary.OrderBy(tovar => tovar.Skidka);
+            if (Sortirovka.SelectedIndex == 6)
+                tovary = tovary.OrderByDescending(tovar => tovar.Skidka);
+
+            Cards.Children.Clear();
+            foreach (var tovar in tovary)
+            {
+                var card = new TovarCard(tovar);
+                if (pravoredactir == true)
+                {
+                    card.MouseDoubleClick += (s, e) =>
+                    {
+                        new TovarRedactor(tovar).ShowDialog();
+                    };
+                }
+                Cards.Children.Add(card);
+            }
+                
+        }
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
             new Auth().Show();
             Close();
+        }
+
+        private void ObnovaVizov(object sender, RoutedEventArgs e)
+        {
+            Obnova();
+        }
+
+        private void TovarAddButton_Click(object sender, RoutedEventArgs e)
+        {
+            new TovarRedactor(null).ShowDialog();
         }
     }
 }
