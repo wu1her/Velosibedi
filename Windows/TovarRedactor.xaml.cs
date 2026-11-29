@@ -12,43 +12,103 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using Velosibedi.Model;
+using Microsoft.Win32;
 
 namespace Velosibedi.Windows
 {
     public partial class TovarRedactor : Window
     {
         private VelosipediEntities db = new VelosipediEntities();
-        public TovarRedactor(Tovar tovar)
+        private Tovar tovar;
+        public TovarRedactor(Tovar tovarperedan)
         {
             InitializeComponent();
-            if (tovar != null)
-            {
-                Title = "Редактирование товара";
-                ImaBox.Text = tovar.Ima;
-                OpisanieBox.Text = tovar.Opisanie;
-                ProizvoditelBox.ItemsSource = 
-                CenaBox.Text = tovar.Cena.ToString();
-                EdinicaBox.Text = tovar.Edinica;
-                KolichestvoBox.Text =tovar.Kolichestvo.ToString();
-                SkidkaBox.Text = tovar.Skidka.ToString();
 
-                try
+            try
+            {
+                ProizvoditelBox.ItemsSource = db.Proizvoditel.ToList();
+                KategoriaBox.ItemsSource = db.Kategoria.ToList();
+                PostavshikBox.ItemsSource = db.Postavshik.ToList();
+
+                if (tovarperedan != null)
                 {
-                    PhotoBox.Source = new BitmapImage(new Uri("/Resources/" + tovar.Photo, UriKind.Relative));
+                    tovar = db.Tovar.Find(tovarperedan.Artikul);
+
+                    Title = "Редактирование товара";
+                    ImaBox.Text = tovar.Ima;
+                    OpisanieBox.Text = tovar.Opisanie;
+                    ProizvoditelBox.SelectedItem = tovar.Proizvoditel.FirstOrDefault();
+                    KategoriaBox.SelectedItem = tovar.Kategoria.FirstOrDefault();
+                    PostavshikBox.SelectedItem = tovar.Postavshik.FirstOrDefault();
+                    CenaBox.Text = tovar.Cena.ToString();
+                    EdinicaBox.Text = tovar.Edinica;
+                    KolichestvoBox.Text = tovar.Kolichestvo.ToString();
+                    SkidkaBox.Text = tovar.Skidka.ToString();
 
                     if (string.IsNullOrEmpty(tovar.Photo))
                         PhotoBox.Source = new BitmapImage(new Uri("/Resources/picture.png", UriKind.Relative));
+                    else
+                        PhotoBox.Source = new BitmapImage(new Uri("/Resources/" + tovar.Photo, UriKind.Relative));
                 }
-                catch
-                {
-                    PhotoBox.Source = new BitmapImage(new Uri("/Resources/picture.png", UriKind.Relative));
-                }
+            }
+            catch
+            {
+                MessageBox.Show("Ошибка загрузки данных");
             }
         }
 
         private void Photo_Click(object sender, RoutedEventArgs e)
         {
+            try
+            {
+                var dialog = new OpenFileDialog() { Filter = "Фото|*.jpg;*.png;*.jpeg" };
+                if (dialog.ShowDialog() != true) return;
+                var photo = new BitmapImage(new Uri(dialog.FileName));
+                if (photo.PixelHeight > 200 || photo.PixelWidth > 300)
+                {
+                    MessageBox.Show("Фото не должно быть больше 200 на 300 пикселей");
+                    return;
+                }
 
+                PhotoBox.Source = photo;
+            }
+            catch
+            {
+                MessageBox.Show("Ошибка загрузки фото");
+            }
+        }
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (tovar == null)
+                {
+                    tovar = new Tovar { Artikul = Guid.NewGuid().ToString("N").Substring(0, 10) };
+                    db.Tovar.Add(tovar);
+                }
+
+                tovar.Ima = ImaBox.Text;
+                tovar.Opisanie = OpisanieBox.Text;
+                tovar.Edinica = EdinicaBox.Text;
+                tovar.Cena = decimal.Parse(CenaBox.Text);
+                tovar.Kolichestvo = int.Parse(KolichestvoBox.Text);
+                tovar.Skidka = int.Parse(SkidkaBox.Text);
+
+                tovar.Kategoria.Clear();
+                tovar.Postavshik.Clear();
+                tovar.Proizvoditel.Clear();
+
+                tovar.Kategoria.Add((Kategoria)KategoriaBox.SelectedItem);
+                tovar.Postavshik.Add((Postavshik)PostavshikBox.SelectedItem);
+                tovar.Proizvoditel.Add((Proizvoditel)ProizvoditelBox.SelectedItem);
+
+                db.SaveChanges();
+                DialogResult = true;
+            }
+            catch
+            {
+                MessageBox.Show("Введите правильные данные","Ошибка сохранения");
+            }
         }
     }
 }

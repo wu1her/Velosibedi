@@ -15,13 +15,13 @@
             <TextBox x:Name="OpisanieBox"/>
             
             <TextBlock>Категория</TextBlock>
-            <ComboBox x:Name="KategoriaBox"/>
+            <ComboBox x:Name="KategoriaBox" DisplayMemberPath="Ima"/>
             
             <TextBlock>Производитель</TextBlock>
-            <ComboBox x:Name="ProizvoditelBox"/>
+            <ComboBox x:Name="ProizvoditelBox" DisplayMemberPath="Ima"/>
             
             <TextBlock>Поставщик</TextBlock>
-            <ComboBox x:Name="PostavshikBox"/>
+            <ComboBox x:Name="PostavshikBox" DisplayMemberPath="Ima"/>
             
             <TextBlock>Цена</TextBlock>
             <TextBox x:Name="CenaBox"/>
@@ -40,7 +40,7 @@
             </Viewbox>
 
             <Button Click="Photo_Click">Заменить фото</Button>
-            <Button>Сохранить</Button>
+            <Button Click="Save_Click">Сохранить</Button>
         </StackPanel>
         
     </DockPanel>

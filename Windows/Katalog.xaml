@@ -14,10 +14,10 @@
             </Viewbox>
             <TextBlock>Авторизация</TextBlock>
             <Button x:Name="ExitButton" Click="ExitButton_Click">Выйти</Button>
-            <Button x:Name="TovarAddButton" Click="TovarAddButton_Click">Добавить товар</Button>
+            <Button x:Name="TovarAddButton" Click="TovarAddButton_Click" Visibility="Collapsed">Добавить товар</Button>
             <TextBlock x:Name="ImaUserBox" DockPanel.Dock="Right" HorizontalAlignment="Right"/>
         </DockPanel>
-        <StackPanel Orientation="Horizontal" Height="35" DockPanel.Dock="Top" x:Name="PoiskAndFiltr" Visibility="Visible">
+        <StackPanel Orientation="Horizontal" Height="35" DockPanel.Dock="Top" x:Name="PoiskAndFiltr" Visibility="Collapsed">
             <TextBox x:Name="PoiskBox" Width="100" TextChanged="ObnovaVizov"/>
             <ComboBox x:Name="FiltrProizvoditel" SelectionChanged="ObnovaVizov"/>
             <ComboBox x:Name="Sortirovka" SelectionChanged="ObnovaVizov">

@@ -21,7 +21,7 @@ namespace Velosibedi.Windows
                 if (polzovatel.Role.Any(rol => rol.ID_Role == 1))
                 {
                     pravoredactir = true;
-
+                    TovarAddButton.Visibility = Visibility.Visible;
                 }
 
                 ImaUserBox.Text = polzovatel.Ima;
@@ -39,7 +39,7 @@ namespace Velosibedi.Windows
 
             Obnova();
         }
-        private void Obnova()
+        public void Obnova()
         {
             var vsetovary = db.Tovar.ToList();
             var tovary = vsetovary.AsEnumerable();
@@ -75,12 +75,12 @@ namespace Velosibedi.Windows
                 {
                     card.MouseDoubleClick += (s, e) =>
                     {
-                        new TovarRedactor(tovar).ShowDialog();
+                        if (new TovarRedactor(tovar).ShowDialog() == true)
+                            Obnova();
                     };
                 }
                 Cards.Children.Add(card);
             }
-                
         }
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
@@ -95,7 +95,8 @@ namespace Velosibedi.Windows
 
         private void TovarAddButton_Click(object sender, RoutedEventArgs e)
         {
-            new TovarRedactor(null).ShowDialog();
+            if (new TovarRedactor(null).ShowDialog() == true)
+                Obnova();
         }
     }
 }
