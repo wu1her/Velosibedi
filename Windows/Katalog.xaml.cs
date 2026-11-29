@@ -41,6 +41,9 @@ namespace Velosibedi.Windows
         }
         public void Obnova()
         {
+            db.Dispose();
+            db = new VelosipediEntities();
+
             var vsetovary = db.Tovar.ToList();
             var tovary = vsetovary.AsEnumerable();
 
