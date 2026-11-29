@@ -71,6 +71,7 @@ namespace Velosibedi.Windows
                 }
 
                 PhotoBox.Source = photo;
+                tovar.Photo = photo.ToString();
             }
             catch
             {
@@ -81,6 +82,20 @@ namespace Velosibedi.Windows
         {
             try
             {
+                if(
+                    string.IsNullOrEmpty(ImaBox.Text) ||
+                    string.IsNullOrEmpty(EdinicaBox.Text) ||
+                    string.IsNullOrEmpty(OpisanieBox.Text) ||
+                    string.IsNullOrEmpty(CenaBox.Text) ||
+                    string.IsNullOrEmpty(KolichestvoBox.Text) ||
+                    string.IsNullOrEmpty(SkidkaBox.Text) ||
+                    KategoriaBox.SelectedItem == null ||
+                    PostavshikBox.SelectedItem == null ||
+                    ProizvoditelBox.SelectedItem == null)
+                    {
+                    MessageBox.Show("Поля не должны быть пустыми");
+                    }
+                    
                 if (tovar == null)
                 {
                     tovar = new Tovar { Artikul = Guid.NewGuid().ToString("N").Substring(0, 10) };
@@ -97,7 +112,7 @@ namespace Velosibedi.Windows
                 tovar.Kategoria.Clear();
                 tovar.Postavshik.Clear();
                 tovar.Proizvoditel.Clear();
-
+                
                 tovar.Kategoria.Add((Kategoria)KategoriaBox.SelectedItem);
                 tovar.Postavshik.Add((Postavshik)PostavshikBox.SelectedItem);
                 tovar.Proizvoditel.Add((Proizvoditel)ProizvoditelBox.SelectedItem);
