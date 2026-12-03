@@ -13,39 +13,37 @@ namespace Velosibedi.Windows
         public TovarCard(Tovar tovar)
         {
             InitializeComponent();
-
-            ImaBox.Text = tovar.ImaKategoria + " | " + tovar.Ima;
-            OpisanieBox.Text = "Описание: " + tovar.Opisanie;
-            ProizvoditelBox.Text = "Производитель: " + tovar.ImaProizvoditel;
-            PostavshikBox.Text = "Поставщик: " + tovar.ImaPostavshik;
-            CenaBox.Text = "Цена: " + tovar.Cena.ToString();
-            EdinicaBox.Text = "Измерение: " + tovar.Edinica;
-            KolichestvoBox.Text = "Описание: " + tovar.Kolichestvo.ToString();
-            SkidkaBox.Text = "Скидка: " + tovar.Skidka.ToString();
-
             try
             {
-                PhotoBox.Source = new BitmapImage(new Uri("/Resources/" + tovar.Photo, UriKind.Relative));
+                ImaBox.Text = tovar.ImaKategoria + " | " + tovar.Ima;
+                OpisanieBox.Text = "Описание: " + tovar.Opisanie;
+                ProizvoditelBox.Text = "Производитель: " + tovar.ImaProizvoditel;
+                PostavshikBox.Text = "Поставщик: " + tovar.ImaPostavshik;
+                CenaBox.Text = "Цена: " + tovar.Cena.ToString();
+                EdinicaBox.Text = "Измерение: " + tovar.Edinica;
+                KolichestvoBox.Text = "Количество: " + tovar.Kolichestvo.ToString();
+                SkidkaBox.Text = "Скидка: " + tovar.Skidka.ToString();
 
-                if(string.IsNullOrEmpty(tovar.Photo))
+                if (string.IsNullOrEmpty(tovar.Photo))
                     PhotoBox.Source = new BitmapImage(new Uri("/Resources/picture.png", UriKind.Relative));
-            }
-            catch
-            {
-                PhotoBox.Source = new BitmapImage(new Uri("/Resources/picture.png", UriKind.Relative));
-            }
-            
-            if (tovar.Skidka > 15)
-            {
-                Background = (Brush)new BrushConverter().ConvertFromString("#483D8B");
-            }
-            if (tovar.Skidka > 0)
-            {
-                CenaBox.Foreground = Brushes.Red;
-                CenaBox.TextDecorations = TextDecorations.Strikethrough;
+                else
+                    PhotoBox.Source = new BitmapImage(new Uri("/Resources/" + tovar.Photo, UriKind.Relative));
 
-                ItogCenaBox.Text = (tovar.Cena - tovar.Cena * tovar.Skidka / 100).ToString();
-                ItogCenaBox.Foreground = Brushes.Black;
+                if (tovar.Skidka > 15)
+                    Background = (Brush)new BrushConverter().ConvertFromString("#483D8B");
+
+                if (tovar.Skidka > 0)
+                    CenaBox.Foreground = Brushes.Red;
+                    CenaBox.TextDecorations = TextDecorations.Strikethrough;
+                    ItogCenaBox.Text = (tovar.Cena - tovar.Cena * tovar.Skidka / 100).ToString();
+                    ItogCenaBox.Foreground = Brushes.Black;
+
+                if (tovar.Kolichestvo <= 0)
+                    Background = (Brush)new BrushConverter().ConvertFromString("Gray");
+
+            } catch
+            {
+                MessageBox.Show("Ошибка загрузки товара");
             }
         }
     }

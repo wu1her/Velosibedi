@@ -14,8 +14,22 @@
             </Viewbox>
             <TextBlock>Авторизация</TextBlock>
             <Button x:Name="ExitButton" Click="ExitButton_Click">Выйти</Button>
+            <Button x:Name="TovarAddButton" Click="TovarAddButton_Click" Visibility="Collapsed">Добавить товар</Button>
             <TextBlock x:Name="ImaUserBox" DockPanel.Dock="Right" HorizontalAlignment="Right"/>
         </DockPanel>
+        <StackPanel Orientation="Horizontal" Height="35" DockPanel.Dock="Top" x:Name="PoiskAndFiltr" Visibility="Collapsed">
+            <TextBox x:Name="PoiskBox" Width="100" TextChanged="ObnovaVizov"/>
+            <ComboBox x:Name="FiltrProizvoditel" SelectionChanged="ObnovaVizov"/>
+            <ComboBox x:Name="Sortirovka" SelectionChanged="ObnovaVizov">
+                <ComboBoxItem>Без ничего</ComboBoxItem>
+                <ComboBoxItem>Цена по возрастанию</ComboBoxItem>
+                <ComboBoxItem>Цена по убыванию</ComboBoxItem>
+                <ComboBoxItem>Количество по возрастанию</ComboBoxItem>
+                <ComboBoxItem>Количество по убыванию</ComboBoxItem>
+                <ComboBoxItem>Скидка по возрастанию</ComboBoxItem>
+                <ComboBoxItem>Скидка по убыванию</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
         <ScrollViewer VerticalScrollBarVisibility="Visible">
             <StackPanel x:Name="Cards">
             </StackPanel>
